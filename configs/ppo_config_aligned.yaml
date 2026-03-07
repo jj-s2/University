@@ -1,0 +1,51 @@
+# PPO训练配置 - 对齐PDF建模的环境
+# 使用张家口算例数据（负荷17-20MW，风电5-12MW，光伏0-8MW）
+
+# 环境参数
+env:
+  name: "MicroGridEnvAligned"
+  wt_max: 15.0        # 风电最大出力约12MW，留有余量
+  pv_max: 10.0        # 光伏最大出力约8MW，留有余量
+  load_max: 25.0      # 负荷最大约20MW，留有余量
+  sell_price: 0.372   # 售电价格从数据文件读取
+  w1: 0.5             # 经济成本权重
+  w2: 0.5             # 环境成本权重
+  reward_scale: 0.000001  # 奖励缩放因子（数据量大，需要更小的缩放）
+
+# PPO算法参数
+ppo:
+  learning_rate: 3.0e-4
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_vf: null
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  use_sde: false
+  sde_sample_freq: -1
+
+# 训练参数
+training:
+  total_timesteps: 2000000  # 200万步
+  eval_freq: 10000
+  save_freq: 50000
+  log_dir: "./logs/ppo_aligned"
+  save_dir: "./models/aligned"
+
+# 网络架构
+policy:
+  net_arch:
+    - 256
+    - 256
+    - 128
+  activation_fn: "relu"
+
+# 评估参数
+evaluation:
+  n_eval_episodes: 10
+  eval_freq: 10000
+  deterministic: true

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伏羲智网 FUXI Smart Grid - 智能微电网EMS可视化</title>
+    
+    <!-- ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 深色科技风格 */
+        :root {
+            --bg-primary: #0a1628;
+            --bg-secondary: #0d1f35;
+            --bg-panel: rgba(13, 31, 53, 0.8);
+            --accent-cyan: #00d4ff;
+            --accent-blue: #00a8ff;
+            --accent-green: #00ff88;
+            --accent-orange: #ff9f43;
+            --accent-red: #ff6b6b;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --border-glow: rgba(0, 212, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* 面板样式 */
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0.6;
+        }
+        
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .panel-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            background: var(--accent-cyan);
+            border-radius: 2px;
+        }
+        
+        /* 数值显示 */
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        .metric-unit {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        /* 头部 */
+        .header {
+            background: rgba(10, 22, 40, 0.9);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        
+        .nav-tab.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        
+        /* 主布局 */
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 16px;
+            padding: 16px;
+            height: calc(100vh - 80px);
+        }
+        
+        /* 底部面板 */
+        .bottom-panels {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            height: 160px;
+        }
+        
+        /* 拓扑图容器 */
+        .topology-container {
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+        }
+        
+        /* 设备节点 */
+        .device-node {
+            position: absolute;
+            width: 100px;
+            height: 60px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .device-node:hover {
+            background: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .device-node i {
+            font-size: 20px;
+            color: var(--accent-cyan);
+            margin-bottom: 4px;
+        }
+        
+        .device-node span {
+            font-size: 11px;
+            color: var(--text-primary);
+        }
+        
+        .device-node .power-value {
+            font-size: 10px;
+            color: var(--accent-green);
+            margin-top: 2px;
+        }
+        
+        /* 连接线 */
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            opacity: 0.6;
+        }
+        
+        /* 环形指标 */
+        .gauge-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 16px 0;
+        }
+        
+        .gauge-item {
+            text-align: center;
+        }
+        
+        .gauge-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+        
+        .gauge-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        /* 预测卡片 */
+        .forecast-card {
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .forecast-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+        
+        .forecast-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        
+        /* 状态指示器 */
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        .status-online {
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+        }
+        
+        .status-offline {
+            background: var(--accent-red);
+        }
+        
+        /* 按钮 */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 流光动画 */
+        @keyframes flow {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .flow-border {
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            background-size: 200% 100%;
+            animation: flow 3s linear infinite;
+        }
+        
+        /* 图表容器 */
+        .chart-container {
+            width: 100%;
+            height: 200px;
+        }
+        
+        .chart-small {
+            height: 120px;
+        }
+        
+        /* 时间显示 */
+        .time-display {
+            font-size: 14px;
+            color: var(--accent-cyan);
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* 播放控制 */
+        .playback-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+        
+        .playback-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .playback-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header class="header">
+        <div>
+            <div class="header-title">伏羲智网 FUXI Smart Grid</div>
+            <div class="header-subtitle">智能微电网能源管理系统可视化</div>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active">运行面板</div>
+            <div class="nav-tab">预测板块</div>
+            <div class="nav-tab">DRL 接入</div>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <div class="time-display" id="currentTime">H16:00</div>
+            <button class="btn btn-primary">
+                <i class="fas fa-download mr-2"></i>下载项目资料
+            </button>
+        </div>
+    </header>
+    
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 左侧：系统总览 -->
+        <div class="flex flex-col gap-4">
+            <!-- 关键指标 -->
+            <div class="panel">
+                <div class="panel-title">系统总览</div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="metric-value">
+                            <span id="totalLoad">244.10</span>
+                            <span class="metric-unit">MW</span>
+                        </div>
+                        <div class="metric-label">总负荷需求</div>
+                    </div>
+                    <div>
+                        <div class="metric-value">
+                            <span id="renewableOutput">91.10</span>
+                            <span class="metric-unit">MW</span>
+                        </div>
+                        <div class="metric-label">当前新能源出力</div>
+                    </div>
+                    <div>
+                        <div class="metric-value" style="color: var(--accent-green);">
+                            <span id="socValue">65.1</span>
+                            <span class="metric-unit">%</span>
+                        </div>
+                        <div class="metric-label">储能 SOC</div>
+                    </div>
+                    <div>
+                        <div class="metric-value" style="color: var(--accent-orange);">
+                            <span id="currentPrice">0.750</span>
+                            <span class="metric-unit">元/kWh</span>
+                        </div>
+                        <div class="metric-label">当前电价</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 24h负荷曲线 -->
+            <div class="panel flex-1">
+                <div class="panel-title">24h 负荷曲线</div>
+                <div id="loadChart" class="chart-small"></div>
+            </div>
+            
+            <!-- 24h新能源出力 -->
+            <div class="panel flex-1">
+                <div class="panel-title">24h 新能源总出力曲线</div>
+                <div id="renewableChart" class="chart-small"></div>
+            </div>
+        </div>
+        
+        <!-- 中央：系统拓扑 -->
+        <div class="panel flex flex-col">
+            <div class="panel-title">智能微电网 EMS 可视化</div>
+            <div class="text-center text-sm text-gray-400 mb-4">
+                动态回放中 - 第 <span id="currentHour">17</span> / 24 时段
+            </div>
+            
+            <!-- 拓扑图 -->
+            <div class="topology-container flex-1" id="topologyMap">
+                <!-- 光伏阵列 -->
+                <div class="device-node" style="top: 10%; left: 20%;" id="pvNode">
+                    <i class="fas fa-solar-panel"></i>
+                    <span>光伏阵列</span>
+                    <div class="power-value" id="pvPower">35.2 MW</div>
+                </div>
+                
+                <!-- 风电机组 -->
+                <div class="device-node" style="top: 10%; right: 20%;" id="wtNode">
+                    <i class="fas fa-wind"></i>
+                    <span>风电机组</span>
+                    <div class="power-value" id="wtPower">55.9 MW</div>
+                </div>
+                
+                <!-- 储能系统 -->
+                <div class="device-node" style="top: 50%; right: 10%;" id="essNode">
+                    <i class="fas fa-battery-three-quarters"></i>
+                    <span>储能系统</span>
+                    <div class="power-value" id="essPower">-12.5 MW</div>
+                </div>
+                
+                <!-- 数据中心（负荷） -->
+                <div class="device-node" style="bottom: 20%; left: 50%; transform: translateX(-50%);" id="loadNode">
+                    <i class="fas fa-server"></i>
+                    <span>数据中心</span>
+                    <div class="power-value" id="loadPower">244.1 MW</div>
+                </div>
+                
+                <!-- 变电站（电网） -->
+                <div class="device-node" style="top: 50%; left: 10%;" id="gridNode">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <span>变电站</span>
+                    <div class="power-value" id="gridPower">165.5 MW</div>
+                </div>
+                
+                <!-- 连接线（使用SVG） -->
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+                    <!-- 光伏到负荷 -->
+                    <line x1="25%" y1="20%" x2="50%" y2="70%" stroke="#00d4ff" stroke-width="2" opacity="0.6">
+                        <animate attributeName="stroke-dasharray" values="0,10;10,0" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <!-- 风电到负荷 -->
+                    <line x1="75%" y1="20%" x2="50%" y2="70%" stroke="#00d4ff" stroke-width="2" opacity="0.6">
+                        <animate attributeName="stroke-dasharray" values="0,10;10,0" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <!-- 储能到负荷 -->
+                    <line x1="85%" y1="55%" x2="55%" y2="70%" stroke="#00ff88" stroke-width="2" opacity="0.6">
+                        <animate attributeName="stroke-dasharray" values="0,10;10,0" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                    <!-- 电网到负荷 -->
+                    <line x1="15%" y1="55%" x2="45%" y2="70%" stroke="#ff9f43" stroke-width="2" opacity="0.6">
+                        <animate attributeName="stroke-dasharray" values="0,10;10,0" dur="2s" repeatCount="indefinite"/>
+                    </line>
+                </svg>
+            </div>
+            
+            <!-- 成本显示 -->
+            <div class="grid grid-cols-2 gap-4 mt-4">
+                <div class="text-center p-4 bg-opacity-10 bg-cyan-500 rounded-lg">
+                    <div class="text-sm text-gray-400">当前总经济成本</div>
+                    <div class="text-2xl font-bold text-yellow-400" id="totalCost">87448.55 元</div>
+                </div>
+                <div class="text-center p-4 bg-opacity-10 bg-green-500 rounded-lg">
+                    <div class="text-sm text-gray-400">当前总环境成本</div>
+                    <div class="text-2xl font-bold text-green-400" id="envCost">16615.22 元</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧：运行收益与指标 -->
+        <div class="flex flex-col gap-4">
+            <!-- 环形指标 -->
+            <div class="panel">
+                <div class="panel-title">运行收益与指标</div>
+                <div class="gauge-container">
+                    <div class="gauge-item">
+                        <div id="renewableGauge" style="width: 80px; height: 80px;"></div>
+                        <div class="gauge-value" id="renewableRate">97.1%</div>
+                        <div class="gauge-label">新能源消纳率</div>
+                    </div>
+                    <div class="gauge-item">
+                        <div id="curtailmentGauge" style="width: 80px; height: 80px;"></div>
+                        <div class="gauge-value" id="curtailmentRate">2.9%</div>
+                        <div class="gauge-label">弃电率</div>
+                    </div>
+                    <div class="gauge-item">
+                        <div id="costGauge" style="width: 80px; height: 80px;"></div>
+                        <div class="gauge-value" id="totalCostDisplay">87449元</div>
+                        <div class="gauge-label">总经济成本</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 成本曲线 -->
+            <div class="panel flex-1">
+                <div class="panel-title">DE 收敛曲线</div>
+                <div id="costChart" class="chart-container"></div>
+            </div>
+        </div>
+        
+        <!-- 底部面板 -->
+        <div class="bottom-panels">
+            <!-- 预测板块 -->
+            <div class="panel">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="panel-title mb-0">预测板块 | 负荷与新能源趋势预判</div>
+                    <span class="status-indicator status-online"></span>
+                    <span class="text-xs text-green-400">Forecast Online</span>
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="forecast-card">
+                        <div class="forecast-value" id="forecastLoad">246.20 MW</div>
+                        <div class="forecast-label">下一时段负荷</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div class="forecast-value" id="forecastPV">44.80 MW</div>
+                        <div class="forecast-label">下一时段光伏</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div class="forecast-value" id="forecastWT">49.20 MW</div>
+                        <div class="forecast-label">下一时段风电</div>
+                    </div>
+                    <div class="forecast-card">
+                        <div class="forecast-value" id="forecastPrice">0.760 元/kWh</div>
+                        <div class="forecast-label">预测购电电价</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DRL接入板块 -->
+            <div class="panel">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="panel-title mb-0">DRL 接入板块 | 深度强化学习调度接口</div>
+                    <span class="px-2 py-1 bg-gray-700 rounded text-xs">待开发</span>
+                </div>
+                <p class="text-sm text-gray-400 mb-4">
+                    面向微电网使用客户，可按需启用 DRL 调度接口。当前模块尚在研发阶段，开放后将支持策略在线切换与实时收益优化。
+                </p>
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-secondary" id="drlToggleBtn">
+                        <i class="fas fa-power-off mr-2"></i>暂不接入（可随时开启）
+                    </button>
+                    <span class="text-xs text-gray-500">
+                        <i class="fas fa-info-circle mr-1"></i>当前未接入 DRL
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 播放控制栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-opacity-90 bg-gray-900 p-4 border-t border-cyan-500 border-opacity-30">
+        <div class="flex items-center justify-center gap-8 max-w-4xl mx-auto">
+            <div class="playback-controls">
+                <button class="playback-btn" id="playBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="playback-btn" id="pauseBtn" style="display: none;">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <div class="text-sm text-cyan-400" id="playbackTime">00:00</div>
+                <div class="progress-bar" style="width: 400px;">
+                    <div class="progress-fill" id="progressFill" style="width: 70%;"></div>
+                </div>
+                <div class="text-sm text-gray-400">00:10</div>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-cog"></i> 倍速
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
