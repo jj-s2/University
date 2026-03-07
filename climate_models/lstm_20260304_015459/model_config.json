@@ -1,0 +1,46 @@
+{
+  "input_dim": 20,
+  "output_dim": 7,
+  "hidden_dim": 128,
+  "num_layers": 2,
+  "sequence_length": 24,
+  "prediction_horizon": 24,
+  "feature_columns": [
+    "GHI_Wh_m2",
+    "DNI_Wh_m2",
+    "DHI_Wh_m2",
+    "Temperature_2m_C",
+    "WindSpeed_10m_m_s",
+    "WindSpeed_50m_m_s",
+    "WindSpeed_100m_m_s",
+    "WindDirection_10m_deg",
+    "RelativeHumidity_2m_pct",
+    "SurfacePressure_kPa",
+    "hour_sin",
+    "hour_cos",
+    "day_of_year_sin",
+    "day_of_year_cos",
+    "month_sin",
+    "month_cos",
+    "Total_Irradiance",
+    "Temp_Dewpoint_Diff",
+    "WindSpeed_Ratio_50_10",
+    "WindSpeed_Ratio_100_50"
+  ],
+  "target_columns": [
+    "GHI_Wh_m2",
+    "DNI_Wh_m2",
+    "Temperature_2m_C",
+    "WindSpeed_10m_m_s",
+    "WindSpeed_50m_m_s",
+    "WindSpeed_100m_m_s",
+    "RelativeHumidity_2m_pct"
+  ],
+  "best_val_loss": 0.3367055182049914,
+  "best_epoch": 3,
+  "test_metrics": {
+    "loss": 0.8087590333165192,
+    "rmse": 0.8075665235519409,
+    "mae": 0.6148833632469177
+  }
+}
