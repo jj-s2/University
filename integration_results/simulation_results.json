@@ -1,0 +1,731 @@
+{
+  "climate_predictions": [
+    {
+      "timestamp": "2026-03-04T01:32:34.647382",
+      "temperature": 11.5,
+      "uncertainty": 0.12,
+      "solar_radiation": 0,
+      "wind_speed": 9.200390237939725,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T02:32:34.647382",
+      "temperature": 11.06,
+      "uncertainty": 0.03,
+      "solar_radiation": 0,
+      "wind_speed": 6.86828316364196,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T03:32:34.647382",
+      "temperature": 12.8,
+      "uncertainty": 0.01,
+      "solar_radiation": 0,
+      "wind_speed": 11.517767977383974,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T04:32:34.647382",
+      "temperature": 15.45,
+      "uncertainty": 0.05,
+      "solar_radiation": 0,
+      "wind_speed": 9.447430609284485,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T05:32:34.647382",
+      "temperature": 17.06,
+      "uncertainty": 0.04,
+      "solar_radiation": 0,
+      "wind_speed": 7.061882400178309,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T06:32:34.647382",
+      "temperature": 19.07,
+      "uncertainty": 0.09,
+      "solar_radiation": 0,
+      "wind_speed": 5.44957055889987,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T07:32:34.647382",
+      "temperature": 21.83,
+      "uncertainty": 0.08,
+      "solar_radiation": 258.81904510252076,
+      "wind_speed": 8.913119557448788,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T08:32:34.647382",
+      "temperature": 25.54,
+      "uncertainty": 0.05,
+      "solar_radiation": 499.99999999999994,
+      "wind_speed": 8.432522763175927,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T09:32:34.647382",
+      "temperature": 27.07,
+      "uncertainty": 0.0,
+      "solar_radiation": 707.1067811865476,
+      "wind_speed": 8.504342675039885,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T10:32:34.647382",
+      "temperature": 28.71,
+      "uncertainty": 0.01,
+      "solar_radiation": 866.0254037844386,
+      "wind_speed": 12.206491061988189,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T11:32:34.647382",
+      "temperature": 29.23,
+      "uncertainty": 0.04,
+      "solar_radiation": 965.9258262890684,
+      "wind_speed": 3.8846940520315068,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T12:32:34.647382",
+      "temperature": 28.97,
+      "uncertainty": 0.1,
+      "solar_radiation": 1000.0,
+      "wind_speed": 6.96157763232277,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T13:32:34.647382",
+      "temperature": 30.11,
+      "uncertainty": 0.05,
+      "solar_radiation": 965.9258262890684,
+      "wind_speed": 8.26361425885962,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T14:32:34.647382",
+      "temperature": 29.45,
+      "uncertainty": 0.08,
+      "solar_radiation": 866.0254037844387,
+      "wind_speed": 3.4856718818710863,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T15:32:34.647382",
+      "temperature": 27.91,
+      "uncertainty": 0.08,
+      "solar_radiation": 707.1067811865476,
+      "wind_speed": 11.120239570625106,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T16:32:34.647382",
+      "temperature": 25.14,
+      "uncertainty": 0.01,
+      "solar_radiation": 499.99999999999994,
+      "wind_speed": 8.45453305332015,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T17:32:34.647382",
+      "temperature": 23.27,
+      "uncertainty": 0.07,
+      "solar_radiation": 258.81904510252105,
+      "wind_speed": 6.756106817702183,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T18:32:34.647382",
+      "temperature": 21.07,
+      "uncertainty": 0.11,
+      "solar_radiation": 1.2246467991473532e-13,
+      "wind_speed": 12.732553178823899,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T19:32:34.647382",
+      "temperature": 16.36,
+      "uncertainty": 0.11,
+      "solar_radiation": 0,
+      "wind_speed": 7.4511144975823855,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T20:32:34.647382",
+      "temperature": 14.38,
+      "uncertainty": 0.06,
+      "solar_radiation": 0,
+      "wind_speed": 11.044751068947868,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T21:32:34.647382",
+      "temperature": 11.21,
+      "uncertainty": 0.17,
+      "solar_radiation": 0,
+      "wind_speed": 5.084236594589898,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T22:32:34.647382",
+      "temperature": 10.09,
+      "uncertainty": 0.13,
+      "solar_radiation": 0,
+      "wind_speed": 7.985304957829796,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-04T23:32:34.647382",
+      "temperature": 12.23,
+      "uncertainty": 0.19,
+      "solar_radiation": 0,
+      "wind_speed": 10.449224533500173,
+      "model_type": "xgboost"
+    },
+    {
+      "timestamp": "2026-03-05T00:32:34.647382",
+      "temperature": 8.5,
+      "uncertainty": 0.15,
+      "solar_radiation": 0,
+      "wind_speed": 7.748638770341756,
+      "model_type": "xgboost"
+    }
+  ],
+  "power_demands": [
+    {
+      "timestamp": "2026-03-04T01:32:34.647382",
+      "total_demand": 1410.72,
+      "heating_demand": 425.0,
+      "base_demand": 1000,
+      "confidence": 0.88
+    },
+    {
+      "timestamp": "2026-03-04T02:32:34.647382",
+      "total_demand": 1445.41,
+      "heating_demand": 447.0,
+      "base_demand": 1000,
+      "confidence": 0.97
+    },
+    {
+      "timestamp": "2026-03-04T03:32:34.647382",
+      "total_demand": 1362.55,
+      "heating_demand": 360.0,
+      "base_demand": 1000,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T04:32:34.647382",
+      "total_demand": 1216.0,
+      "heating_demand": 227.5,
+      "base_demand": 1000,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T05:32:34.647382",
+      "total_demand": 1151.72,
+      "heating_demand": 147.0,
+      "base_demand": 1000,
+      "confidence": 0.96
+    },
+    {
+      "timestamp": "2026-03-04T06:32:34.647382",
+      "total_demand": 1051.78,
+      "heating_demand": 46.5,
+      "base_demand": 1000,
+      "confidence": 0.91
+    },
+    {
+      "timestamp": "2026-03-04T07:32:34.647382",
+      "total_demand": 1100.75,
+      "heating_demand": 91.5,
+      "base_demand": 1000,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T08:32:34.647382",
+      "total_demand": 1273.95,
+      "heating_demand": 277.0,
+      "base_demand": 1000,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T09:32:34.647382",
+      "total_demand": 1353.5,
+      "heating_demand": 353.5,
+      "base_demand": 1000,
+      "confidence": 1.0
+    },
+    {
+      "timestamp": "2026-03-04T10:32:34.647382",
+      "total_demand": 1437.43,
+      "heating_demand": 435.5,
+      "base_demand": 1000,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T11:32:34.647382",
+      "total_demand": 1469.47,
+      "heating_demand": 461.5,
+      "base_demand": 1000,
+      "confidence": 0.96
+    },
+    {
+      "timestamp": "2026-03-04T12:32:34.647382",
+      "total_demand": 1466.33,
+      "heating_demand": 448.5,
+      "base_demand": 1000,
+      "confidence": 0.9
+    },
+    {
+      "timestamp": "2026-03-04T13:32:34.647382",
+      "total_demand": 1507.28,
+      "heating_demand": 505.5,
+      "base_demand": 1000,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T14:32:34.647382",
+      "total_demand": 1481.23,
+      "heating_demand": 472.5,
+      "base_demand": 1000,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T15:32:34.647382",
+      "total_demand": 1415.39,
+      "heating_demand": 395.5,
+      "base_demand": 1000,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T16:32:34.647382",
+      "total_demand": 1255.61,
+      "heating_demand": 257.0,
+      "base_demand": 1000,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T17:32:34.647382",
+      "total_demand": 1165.5,
+      "heating_demand": 163.5,
+      "base_demand": 1000,
+      "confidence": 0.93
+    },
+    {
+      "timestamp": "2026-03-04T18:32:34.647382",
+      "total_demand": 1035.8,
+      "heating_demand": 53.5,
+      "base_demand": 1000,
+      "confidence": 0.89
+    },
+    {
+      "timestamp": "2026-03-04T19:32:34.647382",
+      "total_demand": 1198.95,
+      "heating_demand": 182.0,
+      "base_demand": 1000,
+      "confidence": 0.89
+    },
+    {
+      "timestamp": "2026-03-04T20:32:34.647382",
+      "total_demand": 1279.88,
+      "heating_demand": 281.0,
+      "base_demand": 1000,
+      "confidence": 0.94
+    },
+    {
+      "timestamp": "2026-03-04T21:32:34.647382",
+      "total_demand": 1475.37,
+      "heating_demand": 439.5,
+      "base_demand": 1000,
+      "confidence": 0.83
+    },
+    {
+      "timestamp": "2026-03-04T22:32:34.647382",
+      "total_demand": 1511.89,
+      "heating_demand": 495.5,
+      "base_demand": 1000,
+      "confidence": 0.87
+    },
+    {
+      "timestamp": "2026-03-04T23:32:34.647382",
+      "total_demand": 1387.13,
+      "heating_demand": 388.5,
+      "base_demand": 1000,
+      "confidence": 0.81
+    },
+    {
+      "timestamp": "2026-03-05T00:32:34.647382",
+      "total_demand": 1601.85,
+      "heating_demand": 575.0,
+      "base_demand": 1000,
+      "confidence": 0.85
+    }
+  ],
+  "renewable_generations": [
+    {
+      "timestamp": "2026-03-04T01:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 163.49,
+      "confidence": 0.88
+    },
+    {
+      "timestamp": "2026-03-04T02:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 39.7,
+      "confidence": 0.97
+    },
+    {
+      "timestamp": "2026-03-04T03:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 423.86,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T04:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 183.82,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T05:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 45.96,
+      "confidence": 0.96
+    },
+    {
+      "timestamp": "2026-03-04T06:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 10.08,
+      "confidence": 0.91
+    },
+    {
+      "timestamp": "2026-03-04T07:32:34.647382",
+      "pv_generation": 46.59,
+      "wind_generation": 141.81,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T08:32:34.647382",
+      "pv_generation": 90.0,
+      "wind_generation": 109.96,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T09:32:34.647382",
+      "pv_generation": 127.28,
+      "wind_generation": 114.38,
+      "confidence": 1.0
+    },
+    {
+      "timestamp": "2026-03-04T10:32:34.647382",
+      "pv_generation": 155.88,
+      "wind_generation": 500,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T11:32:34.647382",
+      "pv_generation": 173.87,
+      "wind_generation": 0.47,
+      "confidence": 0.96
+    },
+    {
+      "timestamp": "2026-03-04T12:32:34.647382",
+      "pv_generation": 180.0,
+      "wind_generation": 42.64,
+      "confidence": 0.9
+    },
+    {
+      "timestamp": "2026-03-04T13:32:34.647382",
+      "pv_generation": 173.87,
+      "wind_generation": 100.02,
+      "confidence": 0.95
+    },
+    {
+      "timestamp": "2026-03-04T14:32:34.647382",
+      "pv_generation": 155.88,
+      "wind_generation": 0.08,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T15:32:34.647382",
+      "pv_generation": 127.28,
+      "wind_generation": 367.24,
+      "confidence": 0.92
+    },
+    {
+      "timestamp": "2026-03-04T16:32:34.647382",
+      "pv_generation": 90.0,
+      "wind_generation": 111.31,
+      "confidence": 0.99
+    },
+    {
+      "timestamp": "2026-03-04T17:32:34.647382",
+      "pv_generation": 46.59,
+      "wind_generation": 36.35,
+      "confidence": 0.93
+    },
+    {
+      "timestamp": "2026-03-04T18:32:34.647382",
+      "pv_generation": 0.0,
+      "wind_generation": 500,
+      "confidence": 0.89
+    },
+    {
+      "timestamp": "2026-03-04T19:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 60.49,
+      "confidence": 0.89
+    },
+    {
+      "timestamp": "2026-03-04T20:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 357.09,
+      "confidence": 0.94
+    },
+    {
+      "timestamp": "2026-03-04T21:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 6.21,
+      "confidence": 0.83
+    },
+    {
+      "timestamp": "2026-03-04T22:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 84.98,
+      "confidence": 0.87
+    },
+    {
+      "timestamp": "2026-03-04T23:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 283.51,
+      "confidence": 0.81
+    },
+    {
+      "timestamp": "2026-03-05T00:32:34.647382",
+      "pv_generation": 0,
+      "wind_generation": 73.44,
+      "confidence": 0.85
+    }
+  ],
+  "dispatch_commands": [
+    {
+      "timestamp": "2026-03-04T01:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 220.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 220.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T02:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 240.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 240.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T03:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 260.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 260.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T04:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 280.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 280.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T05:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 300.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 300.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T06:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 320.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 320.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T07:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 340.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 340.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T08:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 360.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 360.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T09:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 380.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 380.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T10:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 400.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 400.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T11:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 420.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 420.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T12:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 440.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 440.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T13:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 460.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 460.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T14:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 480.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 480.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T15:32:34.647382",
+      "action": "increase_diesel_generator",
+      "target_value": 500.0,
+      "priority": 8,
+      "reason": "PPO决策: 增加柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T16:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T17:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T18:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T19:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T20:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T21:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T22:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-04T23:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    },
+    {
+      "timestamp": "2026-03-05T00:32:34.647382",
+      "action": "decrease_diesel_generator",
+      "target_value": 500.0,
+      "priority": 6,
+      "reason": "PPO决策: 降低柴油机出力到 500.0kW",
+      "duration": 60
+    }
+  ],
+  "anomaly_reports": [],
+  "summary": {
+    "avg_demand": 1335.65,
+    "max_demand": 1601.85,
+    "min_demand": 1035.8,
+    "total_renewable_generation": 5124.13,
+    "renewable_penetration": 15.99,
+    "dispatch_actions": {
+      "increase_diesel_generator": 15,
+      "decrease_diesel_generator": 9
+    },
+    "anomaly_summary": {},
+    "total_anomalies": 0
+  },
+  "performance": {
+    "total_time": 0.0,
+    "avg_time_per_hour": 0.0,
+    "metrics": {
+      "total_predictions": 24,
+      "total_dispatches": 24,
+      "anomalies_detected": 0,
+      "errors_encountered": 0,
+      "avg_processing_time": 0
+    }
+  }
+}
