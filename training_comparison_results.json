@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "best_val_loss": 0.336706,
+    "best_val_rmse": 0.848066,
+    "test_rmse": 0.807567,
+    "test_mae": 0.614883,
+    "best_epoch": 4,
+    "total_epochs": 30,
+    "training_time": "~40\u79d2"
+  },
+  "optimized": {
+    "best_val_loss": 0.377126,
+    "best_val_rmse": 0.58443,
+    "test_rmse": 0.58443,
+    "test_mae": 0.411767,
+    "best_epoch": 28,
+    "total_epochs": 50,
+    "training_time": "~60\u79d2"
+  },
+  "improvements": {
+    "rmse_improvement_percent": 27.630772431265765,
+    "mae_improvement_percent": 33.03327624930271,
+    "absolute_rmse_reduction": 0.22313700000000003,
+    "absolute_mae_reduction": 0.20311599999999996
+  }
+}

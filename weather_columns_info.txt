@@ -1,0 +1,40 @@
+数据形状: (8760, 22)
+列名: ['Location', 'Latitude', 'Longitude', 'Elevation_m', 'datetime', 'year', 'month', 'day', 'hour', 'GHI_Wh_m2', 'DNI_Wh_m2', 'DHI_Wh_m2', 'ClearSky_GHI_Wh_m2', 'Temperature_2m_C', 'Dewpoint_2m_C', 'WindSpeed_10m_m_s', 'WindSpeed_50m_m_s', 'WindSpeed_100m_m_s', 'WindDirection_10m_deg', 'RelativeHumidity_2m_pct', 'SurfacePressure_kPa', 'Precipitation_mm_h']
+
+数据类型:
+Location                           object
+Latitude                          float64
+Longitude                         float64
+Elevation_m                       float64
+datetime                   datetime64[ns]
+year                                int64
+month                               int64
+day                                 int64
+hour                                int64
+GHI_Wh_m2                         float64
+DNI_Wh_m2                         float64
+DHI_Wh_m2                         float64
+ClearSky_GHI_Wh_m2                float64
+Temperature_2m_C                  float64
+Dewpoint_2m_C                     float64
+WindSpeed_10m_m_s                 float64
+WindSpeed_50m_m_s                 float64
+WindSpeed_100m_m_s                float64
+WindDirection_10m_deg             float64
+RelativeHumidity_2m_pct           float64
+SurfacePressure_kPa               float64
+Precipitation_mm_h                float64
+dtype: object
+
+基本统计:
+           Latitude     Longitude   Elevation_m  ... RelativeHumidity_2m_pct  SurfacePressure_kPa  Precipitation_mm_h
+count  8.760000e+03  8.760000e+03  8.760000e+03  ...             8760.000000          8760.000000         8760.000000
+mean   4.080000e+01  1.149000e+02  1.310050e+03  ...               56.970227            86.866265            1.084613
+min    4.080000e+01  1.149000e+02  1.310050e+03  ...                8.770000            85.190000            0.000000
+25%    4.080000e+01  1.149000e+02  1.310050e+03  ...               37.287500            86.500000            0.000000
+50%    4.080000e+01  1.149000e+02  1.310050e+03  ...               56.630000            86.870000            0.000000
+75%    4.080000e+01  1.149000e+02  1.310050e+03  ...               76.122500            87.220000            0.050000
+max    4.080000e+01  1.149000e+02  1.310050e+03  ...              100.000000            88.460000          138.180000
+std    6.615530e-12  1.614445e-11  1.043705e-10  ...               24.337988             0.526620            4.990949
+
+[8 rows x 21 columns]

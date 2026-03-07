@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include CONTRIBUTING.md
+include requirements.txt
+recursive-include src/microgrid_rl/configs *.yaml
+recursive-include src/microgrid_rl/data/datasets *.xlsx
+recursive-include docs *.md *.rst
